@@ -1,0 +1,335 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.title {
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+    margin-bottom: 10px;
+    animation: bounce 2s infinite;
+    z-index: 10;
+    position: relative;
+}
+
+.subtitle {
+    font-size: 35px;
+    color: #ffeb3b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    animation: glow 2s infinite alternate;
+}
+
+.message {
+    font-size: 18px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content {
+    position: relative;
+    z-index: 5;
+    animation: slideUp 1s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #ffeb3b, 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    to {
+        text-shadow: 0 0 20px #ffeb3b, 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Balloons */
+.balloons {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    border-radius: 50% 50% 50% 45%;
+    opacity: 0.8;
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.5);
+    left: 50%;
+    top: 100%;
+}
+
+.balloon-red {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    left: 10%;
+    top: 10%;
+    animation: float 6s infinite ease-in-out;
+}
+
+.balloon-blue {
+    background: linear-gradient(45deg, #4dabf7, #1971c2);
+    left: 20%;
+    top: 15%;
+    animation: float 7s infinite ease-in-out 1s;
+}
+
+.balloon-yellow {
+    background: linear-gradient(45deg, #ffd164, #f9b900);
+    right: 15%;
+    top: 20%;
+    animation: float 8s infinite ease-in-out 2s;
+}
+
+.balloon-pink {
+    background: linear-gradient(45deg, #ff6ec7, #d946a6);
+    left: 25%;
+    top: 50%;
+    animation: float 7.5s infinite ease-in-out 1.5s;
+}
+
+.balloon-green {
+    background: linear-gradient(45deg, #51cf66, #2f9e44);
+    right: 20%;
+    top: 30%;
+    animation: float 6.5s infinite ease-in-out 0.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-50px);
+    }
+}
+
+/* Cake */
+.cake {
+    display: inline-block;
+    width: 150px;
+    height: 100px;
+    background: linear-gradient(45deg, #ff6b9d, #c06c84);
+    border-radius: 20px;
+    position: relative;
+    margin: 20px auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cake::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 50px;
+    background: linear-gradient(45deg, #ffd164, #f9b900);
+    border-radius: 50% 50% 50% 0;
+}
+
+.cake::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 35px;
+    background: #ff4757;
+    border-radius: 50% 50% 50% 50%;
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+    animation: flame 1s infinite;
+}
+
+@keyframes flame {
+    0%, 100% {
+        height: 35px;
+        box-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+    }
+    50% {
+        height: 40px;
+        box-shadow: 0 0 20px rgba(255, 71, 87, 1);
+    }
+}
+
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 15px;
+    background: #ffd700;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 0 0;
+}
+
+/* Confetti */
+.confetti {
+    font-size: 40px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.confetti span {
+    display: inline-block;
+    animation: confettiFall 3s infinite ease-in;
+}
+
+.confetti span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.confetti span:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.confetti span:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.confetti span:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.confetti span:nth-child(5) {
+    animation-delay: 1.2s;
+}
+
+.confetti span:nth-child(6) {
+    animation-delay: 1.5s;
+}
+
+.confetti span:nth-child(7) {
+    animation-delay: 1.8s;
+}
+
+.confetti span:nth-child(8) {
+    animation-delay: 2.1s;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100px) rotate(360deg);
+    }
+}
+
+/* Stars */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    font-size: 25px;
+    animation: twinkle 1.5s infinite;
+}
+
+.star:nth-child(1) {
+    left: 15%;
+    top: 25%;
+    animation-delay: 0s;
+}
+
+.star:nth-child(2) {
+    left: 85%;
+    top: 20%;
+    animation-delay: 0.3s;
+}
+
+.star:nth-child(3) {
+    left: 50%;
+    top: 10%;
+    animation-delay: 0.6s;
+}
+
+.star:nth-child(4) {
+    left: 80%;
+    top: 70%;
+    animation-delay: 0.9s;
+}
+
+.star:nth-child(5) {
+    left: 20%;
+    top: 75%;
+    animation-delay: 1.2s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+}
